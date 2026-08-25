@@ -1,0 +1,16 @@
+export type ThicknessUnit='um'|'mm'|'mil'|'in';
+export type WidthUnit='mm'|'cm'|'in';
+export type LengthUnit='mm'|'cm'|'m'|'ft'|'in';
+const thicknessFactors:Record<ThicknessUnit,number>={um:1e-6,mm:1e-3,mil:2.54e-5,in:0.0254};
+const lengthFactors:Record<WidthUnit|LengthUnit,number>={mm:1e-3,cm:1e-2,m:1,ft:0.3048,in:0.0254};
+export const thicknessToM=(value:number,unit:ThicknessUnit)=>value*thicknessFactors[unit];
+export const thicknessFromM=(valueM:number,unit:ThicknessUnit)=>valueM/thicknessFactors[unit];
+export const lengthToM=(value:number,unit:WidthUnit|LengthUnit)=>value*lengthFactors[unit];
+export const ohmMToMicroOhmCm=(value:number)=>value*1e8;
+export const microOhmCmToOhmM=(value:number)=>value/1e8;
+export const ohmMToOhmMm2M=(value:number)=>value*1e6;
+export const ohmMm2MToOhmM=(value:number)=>value/1e6;
+export const kgToG=(value:number)=>value*1000;
+export const kgToLb=(value:number)=>value*2.20462262185;
+export const lbToKg=(value:number)=>value/2.20462262185;
+export const THICKNESS_LABELS:Record<ThicknessUnit,string>={um:'µm',mm:'mm',mil:'mil',in:'inch'};
