@@ -1,0 +1,1 @@
+export function ValidationMessages({errors}:{errors:string[]}){if(!errors.length)return null;return <div className="errors" role="alert"><strong>Check the construction inputs</strong><ul>{errors.map(e=><li key={e}>{e}</li>)}</ul></div>}
